@@ -1,4 +1,4 @@
-# 나미의 도트 오락실 · NAMI'S DOT ARCADE
+# 생각을 없애는 도트 오락실 · MIND-OFF DOT ARCADE
 
 파스텔 도트 미니게임 3종을 한 페이지에 모은 GitHub Pages 사이트입니다.
 
@@ -7,8 +7,9 @@
   - `games/ear-cleaning.html` — 👂 이비인후과 귀청소
   - `games/shoe-warehouse.html` — 👟 창고 신발 100개 짝 맞추기
   - `games/thought-pop.html` — ☁️ 고민 구름 뿅뿅 터트리기
-- 썸네일: `assets/ear.png`, `assets/shoes.png`, `assets/thought.png` (게임 캡처)
+- 썸네일: `assets/ear.png`, `assets/shoes.png`, `assets/thought.png` (게임 캡처), `assets/cover.png` (공유용 1200×630)
 - 폰트는 `assets/fonts.css`에 Galmuri 픽셀 폰트를 base64로 넣어 두어 오프라인에서도 동일하게 보입니다.
+  - 제목(h1)만 Galmuri11 픽셀 폰트를 쓰고, 본문·설명·버튼·안내 문구는 시스템 산세리프 굵은 글씨로 표시해 모바일에서도 또렷하게 읽히도록 했습니다.
 
 ## 로컬에서 보기
 

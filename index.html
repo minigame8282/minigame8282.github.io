@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>나미의 도트 오락실 · NAMI'S DOT ARCADE</title>
-<meta name="description" content="파스텔 도트 미니게임 3종이 모인 나미의 도트 오락실. 귀청소, 창고 신발 짝맞추기, 고민 구름 터트리기.">
+<title>생각을 없애는 도트 오락실 · MIND-OFF DOT ARCADE</title>
+<meta name="description" content="파스텔 도트 미니게임 3종이 모인 생각을 없애는 도트 오락실. 귀청소, 창고 신발 짝맞추기, 고민 구름 터트리기.">
 <meta name="theme-color" content="#fff7f0">
-<meta property="og:title" content="나미의 도트 오락실">
+<meta property="og:title" content="생각을 없애는 도트 오락실">
 <meta property="og:description" content="파스텔 도트 미니게임 3종. 톡 누르면 바로 시작!">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/cover.png">
@@ -16,9 +16,9 @@
   :root{
     --cream:#fff7f0;
     --paper:#fffdfa;
-    --ink:#5b4741;
-    --ink-soft:#8a746c;
-    --line:#f0d9c9;
+    --ink:#2d2235;
+    --ink-soft:#584a56;
+    --line:#eccfbe;
     --pink:#ffb3c6;
     --pink-deep:#ff8fab;
     --mint:#a8e6cf;
@@ -26,13 +26,18 @@
     --butter:#ffdf8e;
     --sky:#a9d7ff;
     --shadow:#e6c9b6;
+    --sans:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,'Segoe UI',Roboto,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
     min-height:100vh;word-break:keep-all;overflow-wrap:break-word;
     color:var(--ink);
-    font-family:'G9','Galmuri9',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    letter-spacing:-0.01em;
     background-color:var(--cream);
     background-image:
       radial-gradient(circle at 1px 1px, rgba(255,183,197,.35) 1px, transparent 1.6px),
@@ -54,11 +59,11 @@
     mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
     background:repeating-linear-gradient(90deg,#ffe9b8 0 10px,#fff3d6 10px 20px);
     box-shadow:4px 4px 0 var(--shadow);
-    padding:6px 0;margin-bottom:20px;
+    padding:7px 0;margin-bottom:20px;
   }
   .marquee div{
     display:flex;white-space:nowrap;gap:2.2rem;
-    font-family:'G11','Galmuri11',sans-serif;font-size:13px;letter-spacing:.04em;color:#7a5a3a;
+    font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.02em;color:#6b4a2e;
     animation:slide 22s linear infinite;
   }
   .marquee span{display:inline-block}
@@ -68,25 +73,25 @@
   /* ---------- hero ---------- */
   header{text-align:center;margin:26px 0 28px}
   .sign{
-    display:inline-block;padding:16px 22px 14px;border:4px solid var(--ink);border-radius:18px;
+    display:inline-block;padding:16px 20px 14px;border:4px solid var(--ink);border-radius:18px;
     background:linear-gradient(180deg,#fffdfa,#fff0f4);
     box-shadow:0 8px 0 var(--shadow), inset 0 0 0 3px #fff;
   }
   h1{
-    margin:0;font-family:'G11','Galmuri11',sans-serif;font-size:clamp(26px,7vw,44px);
-    letter-spacing:.02em;color:#4b3833;
+    margin:0;font-family:'G11','Galmuri11',var(--sans);font-size:clamp(22px,6.2vw,42px);
+    font-weight:400;line-height:1.35;letter-spacing:.01em;color:var(--ink);
     text-shadow:2px 2px 0 #ffd9e4, 4px 4px 0 rgba(230,201,182,.6);
   }
   .sub{
-    margin:10px 0 0;font-family:'G11','Galmuri11',sans-serif;font-size:clamp(10px,2.6vw,13px);
-    letter-spacing:.28em;color:#b08f7f;
+    margin:10px 0 0;font-family:var(--sans);font-weight:700;font-size:clamp(11px,2.9vw,12.5px);
+    letter-spacing:.24em;color:#7d5f58;
   }
   .blink{display:inline-block;animation:blink 1.2s steps(1,end) infinite}
   @keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
   .hint{
     display:inline-flex;align-items:center;gap:8px;margin-top:18px;
-    padding:8px 14px;border:2px dashed #e9c9d3;border-radius:999px;
-    background:#fffaf6;color:var(--ink-soft);font-size:13px;
+    padding:9px 15px;border:2px solid #e9c9d3;border-radius:999px;
+    background:#fffaf6;color:var(--ink-soft);font-size:14.5px;font-weight:600;
   }
 
   /* ---------- cards ---------- */
@@ -124,21 +129,22 @@
   }
   .top{
     display:flex;align-items:center;justify-content:space-between;
-    padding:6px 10px;background:var(--c2,#fff);border-bottom:3px solid var(--ink);
-    font-family:'G11','Galmuri11',sans-serif;font-size:10.5px;letter-spacing:.14em;color:#6b534b;
+    padding:7px 12px;background:var(--c2,#fff);border-bottom:3px solid var(--ink);
+    font-family:var(--sans);font-weight:800;font-size:11.5px;letter-spacing:.1em;color:#4a3b48;
   }
   .lamps{display:flex;gap:4px}
   .lamps i{width:6px;height:6px;border-radius:50%;display:block;background:#fff;opacity:.75;border:1px solid rgba(91,71,65,.35)}
-  .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .body{padding:15px 15px 17px;display:flex;flex-direction:column;gap:9px;flex:1}
   .name{
-    margin:0;font-family:'G11','Galmuri11',sans-serif;font-size:clamp(16px,4.4vw,17.5px);
-    line-height:1.4;color:#4b3833;
+    margin:0;font-family:var(--sans);font-size:18.5px;font-weight:800;
+    line-height:1.45;letter-spacing:-0.02em;color:var(--ink);
   }
-  .desc{margin:0;font-size:13px;line-height:1.7;color:#7d655d}
+  .desc{margin:0;font-size:14.5px;font-weight:500;line-height:1.75;color:var(--ink-soft)}
   .play{
     margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;
-    padding:11px 10px;border:3px solid var(--ink);border-radius:12px;
-    background:var(--c2,#fff);font-family:'G11','Galmuri11',sans-serif;font-size:15px;
+    padding:13px 10px;border:3px solid var(--ink);border-radius:12px;
+    background:var(--c2,#fff);font-family:var(--sans);font-size:15.5px;font-weight:800;
+    letter-spacing:-0.01em;color:var(--ink);
     box-shadow:3px 3px 0 var(--shadow);
   }
 
@@ -149,17 +155,17 @@
 
   /* ---------- how to ---------- */
   .howto{
-    margin-top:26px;padding:16px 18px;border:3px dashed var(--line);border-radius:18px;
-    background:#fffdf8;font-size:13px;line-height:1.75;color:var(--ink-soft);
+    margin-top:26px;padding:18px 18px 16px;border:3px dashed var(--line);border-radius:18px;
+    background:#fffdf8;font-size:14.5px;font-weight:500;line-height:1.85;color:var(--ink-soft);
   }
-  .howto b{font-family:'G11','Galmuri11',sans-serif;color:#6b534b}
+  .howto b{display:inline-block;margin-bottom:4px;font-size:15px;font-weight:800;color:var(--ink)}
   .howto kbd{
-    font-family:'G11','Galmuri11',sans-serif;font-size:12px;
-    padding:2px 7px;border:2px solid #dcc6b8;border-radius:6px;background:#fff;color:#6b534b;
+    font-family:var(--sans);font-size:13px;font-weight:700;
+    padding:2px 7px;border:2px solid #dcc6b8;border-radius:6px;background:#fff;color:#3f3140;
   }
 
   footer{
-    margin-top:30px;text-align:center;font-size:12px;line-height:2;color:#b39c92;
+    margin-top:30px;text-align:center;font-size:13.5px;font-weight:600;line-height:2;color:#7a6a76;
   }
   footer .heart{color:#ff8fab}
   .dots{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
@@ -183,8 +189,8 @@
 
   <header>
     <div class="sign">
-      <h1>나미의 도트 오락실</h1>
-      <p class="sub">NAMI'S DOT ARCADE</p>
+      <h1>생각을 없애는 도트 오락실</h1>
+      <p class="sub">MIND-OFF DOT ARCADE</p>
     </div>
     <br>
     <div class="hint"><span class="blink">●</span> 마음에 드는 기계를 골라 톡 눌러 주세요</div>
@@ -239,7 +245,7 @@
 
   <footer>
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    made with <span class="heart">♥</span> by 손빈 &nbsp;·&nbsp; 나미의 도트 오락실
+    made with <span class="heart">♥</span> · 생각을 없애는 도트 오락실
   </footer>
 
 </div>
