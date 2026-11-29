@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나미의 도트 오락실 · NAMI'S DOT ARCADE</title>
+<meta name="description" content="파스텔 도트 미니게임 3종이 모인 나미의 도트 오락실. 귀청소, 창고 신발 짝맞추기, 고민 구름 터트리기.">
+<meta name="theme-color" content="#fff7f0">
+<meta property="og:title" content="나미의 도트 오락실">
+<meta property="og:description" content="파스텔 도트 미니게임 3종. 톡 누르면 바로 시작!">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/cover.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+  :root{
+    --cream:#fff7f0;
+    --paper:#fffdfa;
+    --ink:#5b4741;
+    --ink-soft:#8a746c;
+    --line:#f0d9c9;
+    --pink:#ffb3c6;
+    --pink-deep:#ff8fab;
+    --mint:#a8e6cf;
+    --lav:#c9b6ff;
+    --butter:#ffdf8e;
+    --sky:#a9d7ff;
+    --shadow:#e6c9b6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;word-break:keep-all;overflow-wrap:break-word;
+    color:var(--ink);
+    font-family:'G9','Galmuri9',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+    background-color:var(--cream);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255,183,197,.35) 1px, transparent 1.6px),
+      radial-gradient(circle at 1px 1px, rgba(169,215,255,.28) 1px, transparent 1.6px);
+    background-size:22px 22px, 22px 22px;
+    background-position:0 0, 11px 11px;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(120% 70% at 50% -10%, rgba(255,223,142,.45), transparent 60%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:22px 16px 40px}
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    overflow:hidden;border:3px solid var(--ink);border-radius:10px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+    background:repeating-linear-gradient(90deg,#ffe9b8 0 10px,#fff3d6 10px 20px);
+    box-shadow:4px 4px 0 var(--shadow);
+    padding:6px 0;margin-bottom:20px;
+  }
+  .marquee div{
+    display:flex;white-space:nowrap;gap:2.2rem;
+    font-family:'G11','Galmuri11',sans-serif;font-size:13px;letter-spacing:.04em;color:#7a5a3a;
+    animation:slide 22s linear infinite;
+  }
+  .marquee span{display:inline-block}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){.marquee div{animation:none}}
+
+  /* ---------- hero ---------- */
+  header{text-align:center;margin:26px 0 28px}
+  .sign{
+    display:inline-block;padding:16px 22px 14px;border:4px solid var(--ink);border-radius:18px;
+    background:linear-gradient(180deg,#fffdfa,#fff0f4);
+    box-shadow:0 8px 0 var(--shadow), inset 0 0 0 3px #fff;
+  }
+  h1{
+    margin:0;font-family:'G11','Galmuri11',sans-serif;font-size:clamp(26px,7vw,44px);
+    letter-spacing:.02em;color:#4b3833;
+    text-shadow:2px 2px 0 #ffd9e4, 4px 4px 0 rgba(230,201,182,.6);
+  }
+  .sub{
+    margin:10px 0 0;font-family:'G11','Galmuri11',sans-serif;font-size:clamp(10px,2.6vw,13px);
+    letter-spacing:.28em;color:#b08f7f;
+  }
+  .blink{display:inline-block;animation:blink 1.2s steps(1,end) infinite}
+  @keyframes blink{0%,60%{opacity:1}61%,100%{opacity:.15}}
+  .hint{
+    display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+    padding:8px 14px;border:2px dashed #e9c9d3;border-radius:999px;
+    background:#fffaf6;color:var(--ink-soft);font-size:13px;
+  }
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;gap:20px;grid-template-columns:1fr}
+  @media (min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:940px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+  .cab{
+    display:flex;flex-direction:column;text-decoration:none;color:inherit;
+    background:var(--paper);border:4px solid var(--ink);border-radius:20px;
+    box-shadow:6px 6px 0 var(--shadow);
+    transition:transform .12s ease, box-shadow .12s ease;
+    overflow:hidden;
+  }
+  .cab:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--shadow)}
+  @media (hover:hover){
+    .cab:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--shadow)}
+  }
+  .cab:focus-visible{outline:4px solid #7f6ee0;outline-offset:3px}
+
+  .screen{
+    position:relative;aspect-ratio:3/4;overflow:hidden;
+    background:var(--c1,#ffe9ef);
+    border-bottom:4px solid var(--ink);
+  }
+  .screen img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;
+    image-rendering:pixelated;display:block;
+  }
+  .screen::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(180deg,transparent 55%,rgba(91,71,65,.12) 100%),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 2px,transparent 2px 4px);
+  }
+  .top{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:6px 10px;background:var(--c2,#fff);border-bottom:3px solid var(--ink);
+    font-family:'G11','Galmuri11',sans-serif;font-size:10.5px;letter-spacing:.14em;color:#6b534b;
+  }
+  .lamps{display:flex;gap:4px}
+  .lamps i{width:6px;height:6px;border-radius:50%;display:block;background:#fff;opacity:.75;border:1px solid rgba(91,71,65,.35)}
+  .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .name{
+    margin:0;font-family:'G11','Galmuri11',sans-serif;font-size:clamp(16px,4.4vw,17.5px);
+    line-height:1.4;color:#4b3833;
+  }
+  .desc{margin:0;font-size:13px;line-height:1.7;color:#7d655d}
+  .play{
+    margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:11px 10px;border:3px solid var(--ink);border-radius:12px;
+    background:var(--c2,#fff);font-family:'G11','Galmuri11',sans-serif;font-size:15px;
+    box-shadow:3px 3px 0 var(--shadow);
+  }
+
+  /* accents */
+  .c-ear{--c1:#ffe3ea;--c2:#ffd0dd}
+  .c-shoe{--c1:#e7f6ec;--c2:#cdeed9}
+  .c-thought{--c1:#eae3ff;--c2:#dcd0ff}
+
+  /* ---------- how to ---------- */
+  .howto{
+    margin-top:26px;padding:16px 18px;border:3px dashed var(--line);border-radius:18px;
+    background:#fffdf8;font-size:13px;line-height:1.75;color:var(--ink-soft);
+  }
+  .howto b{font-family:'G11','Galmuri11',sans-serif;color:#6b534b}
+  .howto kbd{
+    font-family:'G11','Galmuri11',sans-serif;font-size:12px;
+    padding:2px 7px;border:2px solid #dcc6b8;border-radius:6px;background:#fff;color:#6b534b;
+  }
+
+  footer{
+    margin-top:30px;text-align:center;font-size:12px;line-height:2;color:#b39c92;
+  }
+  footer .heart{color:#ff8fab}
+  .dots{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+  .dots i{width:9px;height:9px;border-radius:2px;display:block}
+  .dots i:nth-child(1){background:var(--pink)}
+  .dots i:nth-child(2){background:var(--butter)}
+  .dots i:nth-child(3){background:var(--mint)}
+  .dots i:nth-child(4){background:var(--sky)}
+  .dots i:nth-child(5){background:var(--lav)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="marquee" aria-hidden="true">
+    <div>
+      <span>★ INSERT COIN ★ 오늘도 한 판 ★ 도트 미니게임 3종 ★ 톡 누르면 바로 시작 ★</span>
+      <span>★ INSERT COIN ★ 오늘도 한 판 ★ 도트 미니게임 3종 ★ 톡 누르면 바로 시작 ★</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="sign">
+      <h1>나미의 도트 오락실</h1>
+      <p class="sub">NAMI'S DOT ARCADE</p>
+    </div>
+    <br>
+    <div class="hint"><span class="blink">●</span> 마음에 드는 기계를 골라 톡 눌러 주세요</div>
+  </header>
+
+  <main class="grid">
+
+    <a class="cab c-ear" href="games/ear-cleaning.html">
+      <div class="top"><span>GAME 01</span><span class="lamps"><i></i><i></i><i></i></span></div>
+      <div class="screen">
+        <img src="assets/ear.png" alt="이비인후과 귀청소 게임 화면" loading="lazy">
+      </div>
+      <div class="body">
+        <h2 class="name">👂 이비인후과 귀청소</h2>
+        <p class="desc">토끼 학생부터 사자 손님까지, 조심조심 면봉으로 귀를 말끔하게. 네 명의 진료를 끝내면 클리어!</p>
+        <div class="play">▶ 진료 시작</div>
+      </div>
+    </a>
+
+    <a class="cab c-shoe" href="games/shoe-warehouse.html">
+      <div class="top"><span>GAME 02</span><span class="lamps"><i></i><i></i><i></i></span></div>
+      <div class="screen">
+        <img src="assets/shoes.png" alt="창고 신발 짝맞추기 게임 화면" loading="lazy">
+      </div>
+      <div class="body">
+        <h2 class="name">👟 창고 신발 100개 짝 맞추기</h2>
+        <p class="desc">뒤엉킨 신발 더미에서 짝을 찾아 탁탁. 오늘 하루 100개, 시간이 다 가기 전에 정리해 봐요.</p>
+        <div class="play">▶ 정리 시작</div>
+      </div>
+    </a>
+
+    <a class="cab c-thought" href="games/thought-pop.html">
+      <div class="top"><span>GAME 03</span><span class="lamps"><i></i><i></i><i></i></span></div>
+      <div class="screen">
+        <img src="assets/thought.png" alt="고민 구름 뿅뿅 터트리기 게임 화면" loading="lazy">
+      </div>
+      <div class="body">
+        <h2 class="name">☁️ 고민 구름 뿅뿅 터트리기</h2>
+        <p class="desc">머릿속을 떠다니는 걱정 구름을 톡톡 눌러 터트리기. 내 고민을 직접 적어서 날려도 돼요.</p>
+        <div class="play">▶ 터트리러 가기</div>
+      </div>
+    </a>
+
+  </main>
+
+  <section class="howto">
+    <b>이용 안내</b><br>
+    · 게임은 이 페이지 안에서 바로 열리고, <kbd>뒤로 가기</kbd> 를 누르면 이 오락실로 돌아옵니다.<br>
+    · 소리는 오른쪽 위 스피커 버튼으로 끄고 켤 수 있어요.<br>
+    · 휴대폰·PC 어디서든 같은 화면으로 즐길 수 있습니다.
+  </section>
+
+  <footer>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    made with <span class="heart">♥</span> by 손빈 &nbsp;·&nbsp; 나미의 도트 오락실
+  </footer>
+
+</div>
+</body>
+</html>
