@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>생각을 없애는 도트 오락실 · MIND-OFF DOT ARCADE</title>
-<meta name="description" content="파스텔 도트 미니게임 3종이 모인 생각을 없애는 도트 오락실. 귀청소, 창고 신발 짝맞추기, 고민 구름 터트리기.">
+<meta name="description" content="파스텔 도트 미니게임 4종이 모인 생각을 없애는 도트 오락실. 촌철살인 포춘 쿠키, 귀청소, 창고 신발 짝맞추기, 고민 구름 터트리기.">
 <meta name="theme-color" content="#fff7f0">
 <meta property="og:title" content="생각을 없애는 도트 오락실">
-<meta property="og:description" content="파스텔 도트 미니게임 3종. 톡 누르면 바로 시작!">
+<meta property="og:description" content="파스텔 도트 미니게임 4종. 톡 누르면 바로 시작!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://minigame8282.github.io/">
 <meta property="og:image" content="https://minigame8282.github.io/assets/cover.png">
@@ -87,8 +87,6 @@
     text-wrap:balance;
   }
   h1 .nowrap{white-space:nowrap}
-    text-shadow:2px 2px 0 #ffd9e4, 4px 4px 0 rgba(230,201,182,.6);
-  }
   .sub{
     margin:10px 0 0;font-family:var(--sans);font-weight:700;font-size:clamp(11px,2.9vw,12.5px);
     letter-spacing:.24em;color:#7d5f58;
@@ -139,6 +137,11 @@
     padding:7px 12px;background:var(--c2,#fff);border-bottom:3px solid var(--ink);
     font-family:var(--sans);font-weight:800;font-size:11.5px;letter-spacing:.1em;color:#4a3b48;
   }
+  .newtag{
+    font-style:normal;margin-left:4px;padding:1px 6px 2px;border-radius:5px;
+    background:var(--pink-deep);color:#fff;font-size:10px;letter-spacing:.14em;
+    box-shadow:1px 1px 0 #c9607c;
+  }
   .lamps{display:flex;gap:4px}
   .lamps i{width:6px;height:6px;border-radius:50%;display:block;background:#fff;opacity:.75;border:1px solid rgba(91,71,65,.35)}
   .body{padding:15px 15px 17px;display:flex;flex-direction:column;gap:9px;flex:1}
@@ -159,6 +162,7 @@
   .c-ear{--c1:#ffe3ea;--c2:#ffd0dd}
   .c-shoe{--c1:#e7f6ec;--c2:#cdeed9}
   .c-thought{--c1:#eae3ff;--c2:#dcd0ff}
+  .c-fortune{--c1:#fff1d8;--c2:#ffe0b4}
 
   /* ---------- how to ---------- */
   .howto{
@@ -189,8 +193,8 @@
 
   <div class="marquee" aria-hidden="true">
     <div>
-      <span>★ INSERT COIN ★ 오늘도 한 판 ★ 도트 미니게임 3종 ★ 톡 누르면 바로 시작 ★</span>
-      <span>★ INSERT COIN ★ 오늘도 한 판 ★ 도트 미니게임 3종 ★ 톡 누르면 바로 시작 ★</span>
+      <span>★ INSERT COIN ★ 오늘도 한 판 ★ 도트 미니게임 4종 ★ 톡 누르면 바로 시작 ★</span>
+      <span>★ INSERT COIN ★ 오늘도 한 판 ★ 도트 미니게임 4종 ★ 톡 누르면 바로 시작 ★</span>
     </div>
   </div>
 
@@ -204,6 +208,18 @@
   </header>
 
   <main class="grid">
+
+    <a class="cab c-fortune" href="games/fortune-cookie.html">
+      <div class="top"><span>GAME 04<em class="newtag">NEW</em></span><span class="lamps"><i></i><i></i><i></i></span></div>
+      <div class="screen">
+        <img src="assets/fortune.png" alt="촌철살인 포춘 쿠키 게임 화면" loading="eager">
+      </div>
+      <div class="body">
+        <h2 class="name">🥠 촌철살인 포춘 쿠키</h2>
+        <p class="desc">쿠키를 톡 깨면 오늘의 한마디가 툭. 웃기다가 한 대 맞는 촌철살인 운세, 나오는 대로 읽어 보세요.</p>
+        <div class="play">▶ 쿠키 깨러 가기</div>
+      </div>
+    </a>
 
     <a class="cab c-ear" href="games/ear-cleaning.html">
       <div class="top"><span>GAME 01</span><span class="lamps"><i></i><i></i><i></i></span></div>
