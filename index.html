@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>생각을 없애는 도트 오락실 · MIND-OFF DOT ARCADE</title>
-<meta name="description" content="파스텔 도트 미니게임 5종이 모인 생각을 없애는 도트 오락실. 남대문 스카프 아저씨, 촌철살인 포춘 쿠키, 귀청소, 창고 신발 짝맞추기, 고민 구름 터트리기.">
+<meta name="description" content="파스텔 도트 미니게임 6종이 모인 생각을 없애는 도트 오락실. 태권도 격파, 남대문 스카프 아저씨, 촌철살인 포춘 쿠키, 귀청소, 창고 신발 짝맞추기, 고민 구름 터트리기.">
 <meta name="theme-color" content="#fff7f0">
 <meta property="og:title" content="생각을 없애는 도트 오락실">
-<meta property="og:description" content="파스텔 도트 미니게임 5종. 톡 누르면 바로 시작!">
+<meta property="og:description" content="파스텔 도트 미니게임 6종. 톡 누르면 바로 시작!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://minigame8282.github.io/">
 <meta property="og:image" content="https://minigame8282.github.io/assets/cover.png">
@@ -159,6 +159,7 @@
   }
 
   /* accents */
+  .c-tkd{--c1:#1c2340;--c2:#ffd6c2}
   .c-scarf{--c1:#2b1220;--c2:#ffd3df}
   .c-ear{--c1:#ffe3ea;--c2:#ffd0dd}
   .c-shoe{--c1:#e7f6ec;--c2:#cdeed9}
@@ -187,6 +188,7 @@
   .dots i:nth-child(3){background:var(--mint)}
   .dots i:nth-child(4){background:var(--sky)}
   .dots i:nth-child(5){background:var(--lav)}
+  .dots i:nth-child(6){background:#ffb3a7}
 </style>
 </head>
 <body>
@@ -194,8 +196,8 @@
 
   <div class="marquee" aria-hidden="true">
     <div>
-      <span>★ INSERT COIN ★ 오늘도 한 판 ★ 도트 미니게임 5종 ★ 톡 누르면 바로 시작 ★</span>
-      <span>★ INSERT COIN ★ 오늘도 한 판 ★ 도트 미니게임 5종 ★ 톡 누르면 바로 시작 ★</span>
+      <span>★ INSERT COIN ★ 오늘도 한 판 ★ 도트 미니게임 6종 ★ 톡 누르면 바로 시작 ★</span>
+      <span>★ INSERT COIN ★ 오늘도 한 판 ★ 도트 미니게임 6종 ★ 톡 누르면 바로 시작 ★</span>
     </div>
   </div>
 
@@ -210,8 +212,20 @@
 
   <main class="grid">
 
+    <a class="cab c-tkd" href="games/taekwondo-break.html">
+      <div class="top"><span>GAME 06<em class="newtag">NEW</em></span><span class="lamps"><i></i><i></i><i></i></span></div>
+      <div class="screen">
+        <img src="assets/taekwondo.png" alt="태권도 격파 게임 화면" loading="eager">
+      </div>
+      <div class="body">
+        <h2 class="name">🥋 태권도 격파</h2>
+        <p class="desc">타이밍에 맞춰 내 손으로 두 동강! 송판 · 기와 · 벽돌 3단계를 뚫고 격파에 성공해라.</p>
+        <div class="play">▶ 송판 깨러 가기</div>
+      </div>
+    </a>
+
     <a class="cab c-scarf" href="games/scarf-uncle.html">
-      <div class="top"><span>GAME 05<em class="newtag">NEW</em></span><span class="lamps"><i></i><i></i><i></i></span></div>
+      <div class="top"><span>GAME 05</span><span class="lamps"><i></i><i></i><i></i></span></div>
       <div class="screen">
         <img src="assets/scarf.png" alt="남대문 스카프 아저씨 게임 화면" loading="eager">
       </div>
@@ -280,7 +294,7 @@
   </section>
 
   <footer>
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     made with <span class="heart">♥</span> · 생각을 없애는 도트 오락실
   </footer>
 
